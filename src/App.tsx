@@ -1,0 +1,66 @@
+import React, { useState } from 'react'
+import {
+  AppBar,
+  Typography,
+  Container,
+  Box,
+  Card,
+  CardContent,
+  Button,
+  Grid,
+  Paper,
+} from '@mui/material'
+import {
+  History,
+} from '@mui/icons-material'
+import TopInfo from './components/TopInfo'
+import AddRedPacket from './components/AddRedPacket'
+import SendRedPacket from './components/SendRedPacket'
+import Dashboard from './components/Dashboard'
+
+function App() {
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* 顶部导航栏 */}
+      <AppBar position="static" elevation={0} className="bg-white border-b">
+        <TopInfo></TopInfo>
+      </AppBar>
+
+      {/* 主要内容区域 */}
+      <Container maxWidth="lg" className="py-8">
+        {/* 欢迎卡片 */}
+        <Card className="mb-8 bg-gradient-to-r text-black">
+          <CardContent className="text-black">
+            <Typography variant="h4" component="h1" className="mb-2 font-bold">
+              欢迎使用红包应用 🧧
+            </Typography>
+            <Typography variant="body1" className="opacity-90">
+              基于区块链技术的去中心化红包系统，安全、透明、公平
+            </Typography>
+          </CardContent>
+        </Card>
+
+        {/* 统计信息 */}
+        <Box className="mt-8">
+          <Dashboard></Dashboard>
+        </Box>
+
+        {/* 功能卡片网格 */}
+        <Grid container spacing={4} className='mt-[100px]'>
+          {/* 钱包余额卡片 */}
+          <Grid item md={6}>
+            <AddRedPacket></AddRedPacket>
+          </Grid>
+
+          {/* 发红包卡片 */}
+          <Grid item md={6}>
+            <SendRedPacket></SendRedPacket>
+          </Grid>
+        </Grid>
+      </Container>
+    </div>
+  )
+}
+
+export default App
